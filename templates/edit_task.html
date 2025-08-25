@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Task</h2>
+<form method="POST" class="form">
+    <label>Title</label>
+    <input type="text" name="title" value="{{ task[2] }}" required>
+
+    <label>Description</label>
+    <textarea name="description">{{ task[3] }}</textarea>
+
+    <label>Deadline (DD/MM/YYYY)</label>
+    <input type="text" name="deadline" value="{{ formatted_deadline }}">
+
+    <label>Priority</label>
+    <select name="priority">
+        <option {% if task[5] == 'Low' %}selected{% endif %}>Low</option>
+        <option {% if task[5] == 'Medium' %}selected{% endif %}>Medium</option>
+        <option {% if task[5] == 'High' %}selected{% endif %}>High</option>
+    </select>
+
+    <label>Tags (comma separated)</label>
+    <input type="text" name="tags" value="{{ task[6] }}">
+
+    <button type="submit">Save Changes</button>
+</form>
+{% endblock %}

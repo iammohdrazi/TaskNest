@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Task</h2>
+<form method="POST" class="form">
+    <label>Title</label>
+    <input type="text" name="title" required>
+
+    <label>Description</label>
+    <textarea name="description"></textarea>
+
+    <label>Deadline (DD/MM/YYYY)</label>
+    <input type="text" name="deadline" placeholder="e.g., 24/08/2025">
+
+    <label>Priority</label>
+    <select name="priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+    </select>
+
+    <label>Tags (comma separated)</label>
+    <input type="text" name="tags" placeholder="Work, Personal">
+
+    <button type="submit">Add</button>
+</form>
+{% endblock %}
